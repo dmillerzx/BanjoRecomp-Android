@@ -12,6 +12,12 @@
   <a href="https://github.com/dmillerzx/BanjoRecomp-Android/issues">
     <img src="https://img.shields.io/github/issues/dmillerzx/BanjoRecomp-Android?style=for-the-badge&amp;color=orange" alt="GitHub Issues">
   </a>
+  <a href="https://github.com/dmillerzx/BanjoRecomp-Android/releases">
+    <img src="https://img.shields.io/github/downloads/dmillerzx/BanjoRecomp-Android/total?style=for-the-badge&color=teal" alt="Total Downloads">
+  </a>
+  <a href="https://github.com/dmillerzx/BanjoRecomp-Android/actions/workflows/android-apk.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/dmillerzx/BanjoRecomp-Android/android-apk.yml?style=for-the-badge&label=Android%20CI" alt="Android CI">
+  </a>
 </p>
 
 > [!NOTE]
@@ -21,6 +27,9 @@
 > * **Handheld-Specific Optimizations**: All downstream optimizations (Adreno 650 RT64 crash guard, Turnip GPU driver loader, ZL+L1 crouch multi-bind, zero-touch `/storage/*/ROMs/n64/` ZIP hydration, and Rev A header diagnostics) are built specifically for the Android handheld environment.
 > * Upstream Android port by [@AurelioB](https://github.com/AurelioB/BanjoRecomp-Android).
 > * **No Game Assets**: This repository and its releases do not contain game assets or ROMs. You must provide an authentic **Banjo-Kazooie (USA) v1.0** ROM (`.z64`).
+
+> [!TIP]
+> **Save Data & Checksum Verification**: Save files and runtime logs live in `/sdcard/Android/data/com.aure.banjorecomp/files/` (back up this folder before uninstalling if a signing key ever rotates). Every release includes a `.sha256` file (`sha256sum -c BanjoRecompiled-*.apk.sha256`).
 
 
 | Title Screen (1080p 16:9 on RP5) | In-Game 16:9 Widescreen |
