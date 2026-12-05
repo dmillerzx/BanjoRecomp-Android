@@ -25,18 +25,18 @@ on:
         description: 'runtime builds the real APK; probe builds the SDL lifecycle smoke APK and does not require generated game sources'
         required: true
         type: choice
-        default: runtime
+        default: probe
         options:
-          - runtime
           - probe
+          - runtime
       build_type:
         description: 'Gradle build type'
         required: true
         type: choice
-        default: Release
+        default: Debug
         options:
-          - Release
           - Debug
+          - Release
       upload_to_release:
         description: 'Attach APK and SHA256 to the GitHub Release for the current tag'
         required: true
