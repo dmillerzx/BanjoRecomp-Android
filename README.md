@@ -73,3 +73,9 @@ This Android port is based on **[AurelioB/BanjoRecomp-Android](https://github.co
 
 Core upstream projects include:
 - [N64: Recompiled](https://github.com/N64Recomp/N64Recomp) · [RT64](https://github.com/rt64/rt64) · [N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime) · [RecompFrontend](https://github.com/N64Recomp/RecompFrontend) · [Banjo-Kazooie Decompilation](https://gitlab.com/banjo.decomp/banjo-kazooie)
+
+---
+
+## Support
+
+If this project has been useful to you, you can support ongoing development on [GitHub Sponsors](https://github.com/sponsors/dmillerzx), [Ko-fi](https://ko-fi.com/dmillerzx), or [Buy Me a Coffee](https://buymeacoffee.com/dmillerzx). Totally optional—everything stays free and open source.
