@@ -5,6 +5,7 @@
 #include <dlfcn.h>
 #include <fstream>
 #include <mutex>
+#include <string_view>
 #include <system_error>
 #include <utility>
 
@@ -15,6 +16,7 @@
 
 #if defined(BANJO_ANDROID_CUSTOM_VULKAN_DRIVER)
 #include <adrenotools/driver.h>
+#include <sys/system_properties.h>
 #endif
 
 #include "json/json.hpp"
@@ -456,6 +458,32 @@ int initialize_vulkan_loader_for_volk() {
     return initialize_vulkan_loader_for_volk_with_selection(load_selection());
 }
 
+namespace {
+bool is_adreno_8xx_unsupported_soc(std::string* detected_soc) {
+#if defined(BANJO_ANDROID_CUSTOM_VULKAN_DRIVER)
+    if (const char* allow = std::getenv("BANJO_ALLOW_ADRENO8XX_CUSTOM_DRIVER"); allow != nullptr && allow[0] == '1') {
+        return false;
+    }
+    const char* props[] = {"ro.soc.model", "ro.hardware.chipname", "ro.board.platform"};
+    for (const char* prop : props) {
+        char value[PROP_VALUE_MAX] = {};
+        if (__system_property_get(prop, value) > 0) {
+            std::string_view sv(value);
+            if (sv.find("SM8750") != std::string_view::npos ||
+                sv.find("SM8850") != std::string_view::npos ||
+                sv == "sun" || sv == "canoe") {
+                if (detected_soc != nullptr) {
+                    *detected_soc = std::string(prop) + "=" + value;
+                }
+                return true;
+            }
+        }
+    }
+#endif
+    return false;
+}
+} // namespace
+
 int initialize_vulkan_loader_for_volk_with_selection(Selection selection) {
     if (force_system_driver_requested()) {
         return static_cast<int>(initialize_system_vulkan_with_status(
@@ -469,6 +497,14 @@ int initialize_vulkan_loader_for_volk_with_selection(Selection selection) {
             std::move(selection),
             LoadState::Disabled,
             "Custom Vulkan driver disabled; using system Vulkan driver"));
+    }
+
+    std::string adreno_8xx_soc;
+    if (is_adreno_8xx_unsupported_soc(&adreno_8xx_soc)) {
+        return static_cast<int>(fallback_to_system_vulkan(
+            std::move(selection),
+            "Adreno 8xx / Snapdragon 8 Elite detected (" + adreno_8xx_soc +
+                "); skipping custom AdrenoTools driver load to prevent startup crash"));
     }
 
 #if defined(BANJO_ANDROID_CUSTOM_VULKAN_DRIVER)

@@ -154,6 +154,62 @@ public class BanjoSDLActivity extends SDLActivity {
         if (startupSaveStatus != null) nativeOnSaveOperation(startupSaveStatus, startupSaveLocation);
         handleVulkanSmokeProbeIntent(getIntent());
         handleDualScreenPreviewIntent(getIntent());
+        checkPriorStartupCrash();
+    }
+
+    private void checkPriorStartupCrash() {
+        android.content.SharedPreferences prefs = getSharedPreferences("startup-health", MODE_PRIVATE);
+        String priorCrash = null;
+        if (prefs.getBoolean("startup-pending", false) && Build.VERSION.SDK_INT >= 30) {
+            android.app.ActivityManager manager = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            if (manager != null) {
+                try {
+                    java.util.List<android.app.ApplicationExitInfo> exits =
+                        manager.getHistoricalProcessExitReasons(getPackageName(), 0, 1);
+                    if (exits != null && !exits.isEmpty()) {
+                        android.app.ApplicationExitInfo exit = exits.get(0);
+                        int reason = exit.getReason();
+                        if ((reason == android.app.ApplicationExitInfo.REASON_CRASH_NATIVE
+                                || reason == android.app.ApplicationExitInfo.REASON_CRASH)
+                                && exit.getTimestamp() > prefs.getLong("reported-exit-ts", 0L)) {
+                            prefs.edit().putLong("reported-exit-ts", exit.getTimestamp()).apply();
+                            String desc = exit.getDescription();
+                            priorCrash = "Previous launch crashed during startup (reason=" + reason
+                                + ", status=" + exit.getStatus()
+                                + (desc != null && !desc.isEmpty() ? ", " + desc : "")
+                                + ").\n\nLog file: " + getExternalLogFile().getAbsolutePath();
+                            appendLogLine("Detected prior startup crash: " + priorCrash);
+                        }
+                    }
+                } catch (SecurityException ignored) {
+                }
+            }
+        }
+        prefs.edit().putBoolean("startup-pending", true).apply();
+        View decor = getWindow() != null ? getWindow().getDecorView() : null;
+        if (decor != null) {
+            decor.postDelayed(() ->
+                getSharedPreferences("startup-health", MODE_PRIVATE).edit()
+                    .putBoolean("startup-pending", false).apply(), 8000L);
+            if (priorCrash != null) {
+                final String message = priorCrash;
+                decor.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    new AlertDialog.Builder(this)
+                        .setTitle("Startup crash detected")
+                        .setMessage(message)
+                        .setPositiveButton("Use System GPU Driver", (d, w) -> {
+                            Intent relaunch = new Intent(this, BanjoSDLActivity.class);
+                            relaunch.putExtra(EXTRA_FORCE_SYSTEM_DRIVER, true);
+                            relaunch.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(relaunch);
+                            finish();
+                        })
+                        .setNegativeButton("Dismiss", null)
+                        .show();
+                });
+            }
+        }
     }
 
     private void handleVulkanSmokeProbeIntent(Intent intent) {

@@ -46,6 +46,7 @@ set(RT64_SDL_WINDOW_VULKAN TRUE)
 add_compile_definitions(HLSL_CPU)
 
 if (CMAKE_SYSTEM_NAME MATCHES "Android")
+    add_link_options("-Wl,-z,max-page-size=16384")
     option(BANJO_ANDROID_SHELL_ONLY "Compatibility flag for the Android SDL lifecycle probe; the legacy text-view shell target is retired." OFF)
     option(BANJO_ANDROID_RENDERER_STUB "Use a no-op renderer context for Android probe builds." OFF)
     option(BANJO_ANDROID_SDL_LIFECYCLE_PROBE "Build an SDLActivity-driven Android lifecycle probe instead of the full runtime." OFF)
