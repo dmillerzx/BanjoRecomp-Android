@@ -9,6 +9,7 @@ import android.content.Context;
 import android.os.Build;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.util.Log;
 import android.view.InputDevice;
 import android.view.KeyEvent;
@@ -90,6 +91,13 @@ public class SDLControllerManager
     public static void hapticStop(int device_id)
     {
         mHapticHandler.stop(device_id);
+    }
+
+    public static void stopAllHaptics()
+    {
+        if (mHapticHandler != null) {
+            mHapticHandler.stopAll();
+        }
     }
 
     // Check if a given device is considered a possible SDL joystick
@@ -475,8 +483,7 @@ class SDLHapticHandler_API26 extends SDLHapticHandler {
     public void run(int device_id, float intensity, int length) {
         SDLHaptic haptic = getHaptic(device_id);
         if (haptic != null) {
-            Log.d("SDL", "Rtest: Vibe with intensity " + intensity + " for " + length);
-            if (intensity == 0.0f) {
+            if (intensity <= 0.0f || length <= 0) {
                 stop(device_id);
                 return;
             }
@@ -496,7 +503,10 @@ class SDLHapticHandler_API26 extends SDLHapticHandler {
             catch (Exception e) {
                 // Fall back to the generic method, which uses DEFAULT_AMPLITUDE, but works even if
                 // something went horribly wrong with the Android 8.0 APIs.
-                haptic.vib.vibrate(length);
+                try {
+                    haptic.vib.vibrate(length);
+                } catch (Exception ignored) {
+                }
             }
         }
     }
@@ -516,17 +526,86 @@ class SDLHapticHandler {
         mHaptics = new ArrayList<SDLHaptic>();
     }
 
+    protected Vibrator getInputDeviceVibrator(InputDevice device) {
+        if (device == null) {
+            return null;
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= 31 /* Android 12 (S) */) {
+                VibratorManager manager = device.getVibratorManager();
+                if (manager != null) {
+                    Vibrator vib = manager.getDefaultVibrator();
+                    if (vib != null && vib.hasVibrator()) {
+                        return vib;
+                    }
+                }
+            }
+            Vibrator legacy = device.getVibrator();
+            if (legacy != null && legacy.hasVibrator()) {
+                return legacy;
+            }
+        } catch (Exception e) {
+            Log.w("SDL", "InputDevice vibrator lookup failed: " + e.getMessage());
+        }
+        return null;
+    }
+
+    protected Vibrator getSystemVibrator(Context context) {
+        if (context == null) {
+            return null;
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= 31 /* Android 12 (S) */) {
+                VibratorManager manager = (VibratorManager) context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                if (manager != null) {
+                    Vibrator vib = manager.getDefaultVibrator();
+                    if (vib != null && vib.hasVibrator()) {
+                        return vib;
+                    }
+                }
+            }
+            Vibrator legacy = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
+            if (legacy != null && legacy.hasVibrator()) {
+                return legacy;
+            }
+        } catch (Exception e) {
+            Log.w("SDL", "System vibrator lookup failed: " + e.getMessage());
+        }
+        return null;
+    }
+
     public void run(int device_id, float intensity, int length) {
         SDLHaptic haptic = getHaptic(device_id);
         if (haptic != null) {
-            haptic.vib.vibrate(length);
+            try {
+                if (intensity <= 0.0f || length <= 0) {
+                    haptic.vib.cancel();
+                } else {
+                    haptic.vib.vibrate(length);
+                }
+            } catch (Exception ignored) {
+            }
         }
     }
 
     public void stop(int device_id) {
         SDLHaptic haptic = getHaptic(device_id);
         if (haptic != null) {
-            haptic.vib.cancel();
+            try {
+                haptic.vib.cancel();
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    public void stopAll() {
+        for (SDLHaptic haptic : mHaptics) {
+            try {
+                if (haptic.vib != null) {
+                    haptic.vib.cancel();
+                }
+            } catch (Exception ignored) {
+            }
         }
     }
 
@@ -545,35 +624,36 @@ class SDLHapticHandler {
             SDLHaptic haptic = getHaptic(deviceIds[i]);
             if (haptic == null) {
                 InputDevice device = InputDevice.getDevice(deviceIds[i]);
-                Vibrator vib = device.getVibrator();
-                if (vib != null) {
-                    if (vib.hasVibrator()) {
-                        haptic = new SDLHaptic();
-                        haptic.device_id = deviceIds[i];
-                        haptic.name = device.getName();
-                        haptic.vib = vib;
-                        mHaptics.add(haptic);
-                        SDLControllerManager.nativeAddHaptic(haptic.device_id, haptic.name);
-                    }
+                if (device == null) {
+                    continue;
                 }
-            }
-        }
-
-        /* Check VIBRATOR_SERVICE */
-        Vibrator vib = (Vibrator) SDL.getContext().getSystemService(Context.VIBRATOR_SERVICE);
-        if (vib != null) {
-            hasVibratorService = vib.hasVibrator();
-
-            if (hasVibratorService) {
-                SDLHaptic haptic = getHaptic(deviceId_VIBRATOR_SERVICE);
-                if (haptic == null) {
+                Vibrator vib = getInputDeviceVibrator(device);
+                if (vib != null) {
                     haptic = new SDLHaptic();
-                    haptic.device_id = deviceId_VIBRATOR_SERVICE;
-                    haptic.name = "VIBRATOR_SERVICE";
+                    haptic.device_id = deviceIds[i];
+                    haptic.name = device.getName();
                     haptic.vib = vib;
                     mHaptics.add(haptic);
                     SDLControllerManager.nativeAddHaptic(haptic.device_id, haptic.name);
                 }
+            }
+        }
+
+        /* Check system device vibrator (VibratorManager on API 31+, VIBRATOR_SERVICE fallback) */
+        Vibrator vib = getSystemVibrator(SDL.getContext());
+        if (vib != null) {
+            hasVibratorService = true;
+
+            SDLHaptic haptic = getHaptic(deviceId_VIBRATOR_SERVICE);
+            if (haptic == null) {
+                haptic = new SDLHaptic();
+                haptic.device_id = deviceId_VIBRATOR_SERVICE;
+                haptic.name = "VIBRATOR_SERVICE";
+                haptic.vib = vib;
+                mHaptics.add(haptic);
+                SDLControllerManager.nativeAddHaptic(haptic.device_id, haptic.name);
+            } else {
+                haptic.vib = vib;
             }
         }
 

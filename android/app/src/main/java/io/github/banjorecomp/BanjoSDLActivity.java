@@ -18,6 +18,7 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 
 import org.libsdl.app.SDLActivity;
+import org.libsdl.app.SDLControllerManager;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -292,6 +293,7 @@ public class BanjoSDLActivity extends SDLActivity {
 
     @Override
     protected void onPause() {
+        SDLControllerManager.stopAllHaptics();
         synchronizeSaveFolder();
         activityResumed = false;
         updateAppAudioActive();
@@ -343,6 +345,7 @@ public class BanjoSDLActivity extends SDLActivity {
 
     @Override
     protected void onDestroy() {
+        SDLControllerManager.stopAllHaptics();
         if (dualScreenStatsManager != null) {
             dualScreenStatsManager.stop();
             dualScreenStatsManager = null;
