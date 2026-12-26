@@ -29,7 +29,7 @@
     <img src="https://img.shields.io/github/downloads/dmillerzx/BanjoRecomp-Android/total?style=for-the-badge&color=teal" alt="Total Downloads">
   </a>
   <a href="https://github.com/dmillerzx/BanjoRecomp-Android/actions/workflows/android-apk.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/dmillerzx/BanjoRecomp-Android/android-apk.yml?style=for-the-badge&label=Android%20CI" alt="Android CI">
+    <img src="https://img.shields.io/github/actions/workflow/status/dmillerzx/BanjoRecomp-Android/android-apk.yml?branch=android&style=for-the-badge&label=Android%20CI" alt="Android CI">
   </a>
 </p>
 
