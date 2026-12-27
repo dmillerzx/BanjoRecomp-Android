@@ -375,4 +375,5 @@ jobs:
           files: |
             ${{ steps.dist.outputs.apk }}
             ${{ steps.dist.outputs.sha }}
+            recompa.json
           fail_on_unmatched_files: true
