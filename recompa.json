@@ -1,0 +1,14 @@
+{
+  "$schema": "https://recompa.app/schema/recompa.json",
+  "format": 1,
+  "kind": "port",
+  "name": "Banjo-Kazooie: Recompiled (Android)",
+  "game": "Banjo-Kazooie",
+  "original_platform": "n64",
+  "type": "recomp",
+  "upstream": "https://github.com/AurelioB/BanjoRecomp-Android",
+  "description": "Native Android arm64-v8a static recompilation port of Banjo-Kazooie. Requires your own USA v1.0 N64 ROM (.z64 or ZIP).",
+  "genres": ["platform", "adventure"],
+  "dual_screen": false,
+  "asset_pattern": "^BanjoRecompiled-.*-Android-ARM64\\.apk$"
+}
