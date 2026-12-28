@@ -18,14 +18,16 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+permissions:
+  contents: read
 jobs:
   build-linux:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         type: [ Debug, Release ]
-        os: [ ubuntu-22.04 ]
-    name: ubuntu-22.04 (x64, ${{ matrix.type }}, Native)
+        os: [ ubuntu-24.04 ]
+    name: ubuntu-24.04 (x64, ${{ matrix.type }}, Native)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -103,11 +105,11 @@ jobs:
           name: BanjoRecompiled-${{ runner.os }}-X64-${{ matrix.type }}
           path: BanjoRecompiled.tar.gz
   build-linux-arm64:
-    runs-on: ubuntu-22.04-arm
+    runs-on: ubuntu-24.04-arm
     strategy:
       matrix:
         type: [ Debug, Release ]
-        os: [ ubuntu-22.04 ]
+        os: [ ubuntu-24.04 ]
     name: ${{ matrix.os }} (arm64, ${{ matrix.type }}, Native)
     steps:
       - name: Checkout
