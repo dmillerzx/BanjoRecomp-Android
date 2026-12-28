@@ -114,6 +114,9 @@ jobs:
             echo
             echo
             echo "The APK and SHA256 checksum are attached by the Android APK workflow run."
+            echo ""
+            echo "---"
+            echo "Free and open source. If this port saved you some tinkering, optional tips go toward AI dev usage and extra Mali/Snapdragon test devices via [GitHub Sponsors](https://github.com/sponsors/dmillerzx), [Ko-fi](https://ko-fi.com/dmillerzx), or [Buy Me a Coffee](https://buymeacoffee.com/dmillerzx)."
           } > release-notes.md
 
           if [[ "$tag_exists" == false ]]; then
