@@ -19,14 +19,21 @@
   <a href="https://github.com/sponsors/dmillerzx">
     <img src="https://img.shields.io/badge/Sponsor-%40dmillerzx-pink?style=for-the-badge&logo=githubsponsors" alt="Sponsor @dmillerzx">
   </a>
+  <a href="https://ko-fi.com/dmillerzx">
+    <img src="https://img.shields.io/badge/Ko--fi-%40dmillerzx-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi @dmillerzx">
+  </a>
   <a href="https://droidports.com/games/banjo-kazooie-dmillerzx/">
     <img src="https://img.shields.io/badge/Listed%20on-DroidPorts-2ea44f?style=for-the-badge" alt="Listed on DroidPorts">
   </a>
+  <br>
   <a href="https://github.com/dmillerzx/BanjoRecomp-Android/issues">
     <img src="https://img.shields.io/github/issues/dmillerzx/BanjoRecomp-Android?style=for-the-badge&color=orange" alt="GitHub Issues">
   </a>
   <a href="https://github.com/dmillerzx/BanjoRecomp-Android/releases">
     <img src="https://img.shields.io/github/downloads/dmillerzx/BanjoRecomp-Android/total?style=for-the-badge&color=teal" alt="Total Downloads">
+  </a>
+  <a href="https://github.com/dmillerzx/BanjoRecomp-Android/commits/android">
+    <img src="https://img.shields.io/github/last-commit/dmillerzx/BanjoRecomp-Android/android?style=for-the-badge&label=Last%20Commit&color=blue" alt="Last Commit">
   </a>
   <a href="https://github.com/dmillerzx/BanjoRecomp-Android/actions/workflows/android-apk.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/dmillerzx/BanjoRecomp-Android/android-apk.yml?branch=android&style=for-the-badge&label=Android%20CI" alt="Android CI">
