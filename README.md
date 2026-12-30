@@ -56,6 +56,17 @@
 
 ---
 
+### Upstream vs. This Fork
+
+> **Latest Verified Build:** [`android-v0.1.10`](https://github.com/dmillerzx/BanjoRecomp-Android/releases/latest) — verified 1080p 60 FPS on Retroid Pocket 5 (Snapdragon 865 / Adreno 650)
+
+| | Upstream (`AurelioB` / `BanjoRecomp`) | This Fork (`dmillerzx/BanjoRecomp-Android`) |
+| :--- | :--- | :--- |
+| **Target Hardware** | Desktop / AYN Thor dual-screen | Android `arm64-v8a` handhelds (RP5 primary target) |
+| **APK Releases / Obtainium** | Limited / older Android builds | Signed, Obtainium-ready APKs + `.sha256` checksums |
+| **Key Additions** | Core N64 recomp & dual-screen base | Adreno 650 crash guard, Turnip driver loader, zero-touch MicroSD ROM scan, `VibratorManager` rumble fallback, `ZL`+`L1` crouch |
+| **Issue Tracker** | Upstream trackers | [Android Issues](https://github.com/dmillerzx/BanjoRecomp-Android/issues) |
+
 ### What Makes This Android Fork Different
 
 | Feature | Android Handheld Implementation |
