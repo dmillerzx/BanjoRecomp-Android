@@ -98,6 +98,7 @@ android/app/build/
 android/app/release/
 android/app/debug/
 android/app/src/main/assets/program/dev-roms/
+dist/
 *.apk
 *.aab
 *.ap_
