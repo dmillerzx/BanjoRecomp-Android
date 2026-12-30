@@ -57,7 +57,7 @@
 | **Turnip GPU Driver Loader** | Built-in AdrenoTools driver loader with `meta.json` extraction (supports Mesa Turnip v24.3.0 R9v2) |
 | **Zero-Touch ROM Hydration** | Auto-scans `/storage/*/ROMs/n64/` for `Banjo-Kazooie (USA).z64` / `banjo.z64` (when storage is readable) or imports `.z64/.n64/.v64/.zip` via in-app Android file picker |
 | **ROM & Log Diagnostics** | Detects unsupported ROM revisions/corrupt files with on-screen dialogs and writes persistent boot logs to `Android/data/com.aure.banjorecomp/files/banjo.log` |
-| **Handheld Controls & Display** | `ZL` + `L1` crouch multi-bind, `WindowInsetsController` immersive mode, and `sensorLandscape` orientation |
+| **Handheld Controls & Display** | `ZL` + `L1` crouch multi-bind, `VibratorManager` device-motor rumble fallback (`android-v0.1.10`), `WindowInsetsController` immersive mode, and `sensorLandscape` orientation |
 
 ---
 
@@ -91,7 +91,7 @@ Core upstream projects include:
 
 ## More Android Ports
 
-Check out my other native Android ports on [github.com/dmillerzx](https://github.com/dmillerzx) (**OutRun 2006**, **Castlevania: SotN**, **Diddy Kong Racing**, **Banjo-Kazooie**, **SSX 3**), or track automatic APK updates with [Obtainium-Emulation-Pack](https://github.com/dmillerzx/Obtainium-Emulation-Pack).
+Check out my other native Android ports on [github.com/dmillerzx](https://github.com/dmillerzx) (**OutRun 2006**, **Castlevania: SotN**, **Diddy Kong Racing**, **Banjo-Kazooie**, **SSX 3**, **TimeSplitters**, **DriftDroid**), or track automatic APK updates with [Obtainium-Emulation-Pack](https://github.com/dmillerzx/Obtainium-Emulation-Pack).
 
 ---
 
